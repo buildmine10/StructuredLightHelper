@@ -1,8 +1,10 @@
 from PIL import Image
 import math
 
+# Start of configuration variables
 # Define image dimensions
-width, height = 512, 512
+width, height = 128, 128
+# End of configuration variables
 
 def generateImage(width, height, bitNumber, filename):
     # Create a new RGB image

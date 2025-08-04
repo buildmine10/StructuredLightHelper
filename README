@@ -7,3 +7,11 @@ The end of the file names need to have the number that corresponds to the used s
 
 # Target Lighting
 This folder contains images.
+
+
+# Instructions
+To use this project you need to edit the python scripts. You will find a few variables near the top of the file that need setting.
+
+Use generateProjectedImages.py to generate the images that the projector needs to illuminate the scene with.
+
+Use relight.py or relightGPU.py to then relight the scene based on a provided target lighting.

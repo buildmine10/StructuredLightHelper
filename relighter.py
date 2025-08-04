@@ -4,17 +4,20 @@ import glob
 from tqdm import tqdm
 import math
 
-# Load all 22 images into a list
+# Start of configuration variables
+structuredLightResolution = (128, 128)
+
+targetLight = "./TargetLighting/target3.png"
+
+saveName = "result.png"
+# End of configuration variables
+
+# Load the images
 image_paths = glob.glob("./StructuredLightImages/*.png") # or .jpg etc.
 images = [np.array(Image.open(p).convert("RGB")) for p in image_paths]
 
-# Sanity check
-print(image_paths)
-assert len(images) == 19
 
-# Split into two sets: first 11 and last 11 (complementary)
-
-def lightFromOnePixel(pixelIndex, pixelColor):
+def lightFromOnePixel(pixelIndex):
     set_a = []
     set_b = []
 
@@ -40,17 +43,29 @@ def lightFromOnePixel(pixelIndex, pixelColor):
     result_image = min_image.astype(np.int16) - max_image.astype(np.int16)
 
     # Clip result to valid range (0–255) and convert to uint8
-    result_image = np.clip(result_image, 0, 255).astype(np.uint8) * pixelColor
+    result_image = np.clip(result_image, 0, 255).astype(np.uint8)
 
     return result_image
 
 
-finalImage = images[0] * 0
+final_image = images[0] * 0
 
-#finalImage += lightFromOnePixel(math.floor(256*256 / 2), 1)
 
-for i in tqdm(range(257+ 10 *256, 257+ 11 *256)):
-    finalImage += lightFromOnePixel(i, 1)
+#Resize the target light image to the image size that the structured light used
+light = np.array(Image.open(targetLight).convert("RGB").resize(structuredLightResolution, Image.LANCZOS))
+
+#Relight the image
+counter = 0
+for i in tqdm(range(light.shape[0])):
+    for j in range(light.shape[1]):
+        counter += 1
+        if light[i][j][0] == 0:
+            continue
+
+        final_image += (lightFromOnePixel(counter) * (light[i][j] / 255.0)).astype(np.uint8)
+
+
+final_image += images[-1]#Add the light that doesn't come from the projector
 
 # Save result
-Image.fromarray(finalImage).save("result.png")
+Image.fromarray(final_image).save(saveName)
