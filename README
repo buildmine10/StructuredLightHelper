@@ -1,0 +1,9 @@
+# Projections
+This folder contains the structed light images that need to be projected onto the scene.
+
+# Structured Light Images
+This folder needs to be filled with images of the scene all taken from the same perspective but with the different structured light patterns.
+The end of the file names need to have the number that corresponds to the used structured light pattern for that image.
+
+# Target Lighting
+This folder contains images.
